@@ -508,13 +508,18 @@ if (!hasRestoredFVGSelection && window.chartDataForFVG.length > 0) {
                 ? bearishFVG
                 : null;
 
-        if (savedFVG && savedFVG.startTime === savedSelection.startTime) {
+        if (
+    savedFVG &&
+    savedFVG.startTime === savedSelection.startTime &&
+    savedSelection.symbol === symbolInput.value &&
+    savedSelection.timeframe === document.querySelector('input[name="time-frame"]:checked').value
+) {
 
             activeFVG = savedFVG;
 
             console.log("Previously selected FVG restored:", activeFVG);
-
         } else {
+
 
             console.log("Previously selected FVG is no longer available.");
           }
@@ -780,7 +785,9 @@ function checkFVG(direction) {
     activeFVG = fvg;   // updateFVGZone() will now draw it
     localStorage.setItem("selectedFVG", JSON.stringify({
     direction: direction,
-    startTime: fvg.startTime
+    startTime: fvg.startTime,
+    symbol: symbolInput.value,
+    timeframe: document.querySelector('input[name="time-frame"]:checked').value
 }));
 //localstorage:stores info in the browser
 //selectedFVG is the name under which we are saving it 

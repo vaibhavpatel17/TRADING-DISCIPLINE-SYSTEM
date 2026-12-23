@@ -27,12 +27,8 @@ class requirementspec(BaseModel):
 #this automatically creates an empty list instead of rejecting the entire request
 request1=requirementspec(
     request_id=100,
-    category=FeatureCategory.STRATEGY,
+    category=FeatureCategory.DASHBOARD,
     functional_req=["indentify fvg","detect liquidity sweeps","confirm market structure"],
-    objective=""
+    objective="turn on dark mode"
 )
 #accessing the object 
-print(request1)#print the entire object which includes all the nine fields 
-print(request1.request_id)
-print(request1.category)
-print(request1.objective)
